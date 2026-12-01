@@ -187,13 +187,26 @@ export const ApertureScene = ({ still }: P) => {
   return (
     <div ref={ref} className="h-full w-full">
       <svg viewBox="0 0 300 300" fill="none" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full" role="img" aria-label="Animated camera aperture opening and closing with a focus lock">
-        <circle cx="150" cy="150" r="132" stroke={W(0.2)} /><circle cx="150" cy="150" r="124" stroke={W(0.08)} />
-        {hex.map(([x, y], i) => { const a = ((rot + i * 60 + 62) * Math.PI) / 180; return <path key={i} d={`M${x} ${y}L${150 + Math.sin(a) * 124} ${150 - Math.cos(a) * 124}`} stroke={W(0.55)} />; })}
-        <path d={`M${hex.map(([x, y]) => `${x} ${y}`).join("L")}Z`} stroke={A} strokeWidth="1.6" fill={A} fillOpacity="0.05" />
-        <g transform="translate(150 150)" stroke={lock > 0.42 ? A : W(0.6)}><path d={`M${-box} ${-box + 8}v-8h8M${box - 8} ${-box}h8v8M${box} ${box - 8}v8h-8M${-box + 8} ${box}h-8v-8`} strokeWidth="1.4" /></g>
-        <text x="150" y="288" textAnchor="middle" fontSize="9" letterSpacing="2" fill={W(0.7)} style={mono}>f/{(1.8 + (1 - o) * 13).toFixed(1)}  ·  1/250</text>
-        <text x="20" y="28" fontSize="9" letterSpacing="2" fill={W(0.5)} style={mono}>FRAME {String(Math.floor(t * 1.6) % 30 + 1).padStart(2, "0")} / 30</text>
-        <circle cx="270" cy="24" r="3" fill={A} opacity={lock > 0.42 ? 1 : 0.25} stroke="none" />
+        <defs>
+          <linearGradient id="sc-cam-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.07" /><stop offset="1" stopColor="#fff" stopOpacity="0.015" /></linearGradient>
+        </defs>
+        {/* camera body: rounded box, prism hump, shutter button, bezel and corner screws */}
+        <path d="M104 26L114 8H186L196 26" stroke={W(0.3)} fill="url(#sc-cam-body)" />
+        <rect x="222" y="13" width="36" height="13" rx="5" stroke={W(0.3)} />
+        <rect x="10" y="26" width="280" height="266" rx="44" fill="url(#sc-cam-body)" stroke={W(0.34)} strokeWidth="1.4" />
+        <rect x="18" y="34" width="264" height="250" rx="37" stroke={W(0.1)} />
+        {[[34, 50], [266, 50], [34, 268], [266, 268]].map(([x, y]) => <g key={`${x}${y}`} stroke={W(0.3)}><circle cx={x} cy={y} r="3.2" /><path d={`M${x - 1.6} ${y}h3.2`} strokeWidth="0.8" /></g>)}
+        {/* the lens, scaled to sit inside the body */}
+        <g transform="translate(150 158) scale(0.82) translate(-150 -150)">
+          <circle cx="150" cy="150" r="132" stroke={W(0.3)} strokeWidth="1.4" /><circle cx="150" cy="150" r="124" stroke={W(0.1)} />
+          {[...Array(48)].map((_, i) => { const a = (i * 7.5 * Math.PI) / 180; return <path key={i} d={`M${150 + Math.sin(a) * 128} ${150 - Math.cos(a) * 128}l${Math.sin(a) * 4} ${-Math.cos(a) * 4}`} stroke={W(0.16)} />; })}
+          {hex.map(([x, y], i) => { const a = ((rot + i * 60 + 62) * Math.PI) / 180; return <path key={i} d={`M${x} ${y}L${150 + Math.sin(a) * 120} ${150 - Math.cos(a) * 120}`} stroke={W(0.55)} />; })}
+          <path d={`M${hex.map(([x, y]) => `${x} ${y}`).join("L")}Z`} stroke={A} strokeWidth="1.6" fill={A} fillOpacity="0.05" />
+          <g transform="translate(150 150)" stroke={lock > 0.42 ? A : W(0.6)}><path d={`M${-box} ${-box + 8}v-8h8M${box - 8} ${-box}h8v8M${box} ${box - 8}v8h-8M${-box + 8} ${box}h-8v-8`} strokeWidth="1.4" /></g>
+        </g>
+        <text x="32" y="64" fontSize="8.5" letterSpacing="1.8" fill={W(0.55)} style={mono}>{String(Math.floor(t * 1.6) % 30 + 1).padStart(2, "0")} / 30</text>
+        <text x="150" y="284" textAnchor="middle" fontSize="8.5" letterSpacing="1.8" fill={W(0.7)} style={mono}>f/{(1.8 + (1 - o) * 13).toFixed(1)}  ·  1/250</text>
+        <circle cx="262" cy="62" r="3" fill={A} opacity={lock > 0.42 ? 1 : 0.25} stroke="none" />
       </svg>
     </div>
   );
