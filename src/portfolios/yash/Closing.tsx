@@ -1,13 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { Eyebrow, Reveal } from "@/components/Reveal";
-import { spot } from "./spot";
-
-const approach = [
-  ["Practical implementation", "Concepts become working prototypes. I value building systems that solve actual problems."],
-  ["Hands-on experimentation", "Learning by building across hardware, software and testing, rather than staying inside one domain."],
-  ["Whole-system thinking", "Understanding how electronics, firmware, software and intelligent systems work together."],
-] as const;
 
 const interests = [
   "Robotics and autonomous systems",
@@ -28,29 +21,10 @@ const contacts = [
 ];
 
 export const Approach = () => (
-  <section id="approach" className="scroll-mt-0 py-28 md:py-40">
+  <section id="interests" className="scroll-mt-0 py-28 md:py-40">
     <div className="container">
-      <Reveal className="mb-12 md:mb-20">
-        <Eyebrow index="iii" label="Approach" />
-        <h2 className="max-w-4xl font-display text-5xl leading-[1.02] tracking-[-0.02em] md:text-7xl">
-          Practical. Curious. <em className="text-primary">Whole-system.</em>
-        </h2>
-      </Reveal>
-
-      <div className="grid gap-4 md:grid-cols-3">
-        {approach.map(([t, d], i) => (
-          <Reveal key={t} delay={i * 0.07} className="h-full">
-            <div onPointerMove={spot} className="glass spot h-full rounded-3xl p-7 md:p-8">
-              <p className="font-display text-xl italic text-primary">{String(i + 1).padStart(2, "0")}</p>
-              <h3 className="mt-10 font-display text-3xl leading-tight">{t}</h3>
-              <p className="mt-4 leading-relaxed text-muted-foreground">{d}</p>
-            </div>
-          </Reveal>
-        ))}
-      </div>
-
-      <Reveal className="mt-24 md:mt-32">
-        <p className="label mb-8">Interests</p>
+      <Reveal>
+        <Eyebrow index="iii" label="Interests" />
         <ul className="grid gap-x-16 border-t border-white/10 md:grid-cols-2">
           {interests.map((t) => (
             <li
@@ -75,7 +49,7 @@ export const Contact = () => (
           Let’s <em className="text-primary">talk.</em>
         </h2>
         <p className="mt-8 max-w-lg text-lg leading-relaxed text-muted-foreground">
-          Always open to conversations about drones, embedded systems, computer vision and hardware.
+          Drones, embedded systems, computer vision, hardware: write in.
         </p>
       </Reveal>
 

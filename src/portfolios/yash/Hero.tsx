@@ -137,7 +137,7 @@ export const Hero = () => {
             transition={{ duration: 0.9, ease, delay: 0.7 }}
             className="mt-8 max-w-md text-lg leading-relaxed text-muted-foreground"
           >
-            I build the layers between sensors and software — embedded systems, drones and computer vision.
+            I build drones that navigate without GPS, and the boards, firmware and code that run them.
           </motion.p>
 
           <motion.ul

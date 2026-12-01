@@ -136,11 +136,8 @@ export const Stack = () => {
             <Reveal>
               <Eyebrow index="i" label="The stack" />
               <h2 className="font-display text-4xl leading-[1.02] tracking-[-0.02em] sm:text-5xl md:text-7xl">
-                Four layers. <em className="text-primary">One system.</em>
+                Sensor <em className="text-primary">to screen.</em>
               </h2>
-              <p className="mt-4 hidden max-w-md text-muted-foreground md:block">
-                I like owning the whole path — from a sensor’s signal to a decision on screen.
-              </p>
             </Reveal>
 
             <div className="mt-5 min-h-[13rem] md:mt-10 md:min-h-[15rem]" aria-live="polite">

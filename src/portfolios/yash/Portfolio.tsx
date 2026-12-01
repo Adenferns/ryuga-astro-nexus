@@ -11,10 +11,10 @@ import { Approach, Contact } from "./Closing";
 const links = [
   { href: "#stack", label: "Stack" },
   { href: "#systems", label: "Systems" },
-  { href: "#approach", label: "Approach" },
+  { href: "#interests", label: "Interests" },
 ];
 
-const sections = ["top", "stack", "systems", "approach", "contact"];
+const sections = ["top", "stack", "systems", "interests", "contact"];
 
 /** Dots on the right edge showing the current section; desktop only. */
 const Rail = () => {

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
 import { Eyebrow, Reveal } from "@/components/Reveal";
-import { Cams, Home, Integration, Pcb, Vio } from "./illustrations";
+import { Cams, Home, Integration, Pcb } from "./illustrations";
+import { VioLive } from "./VioLive";
 import { spot } from "./spot";
 
 type Sys = {
@@ -30,7 +31,7 @@ const systems: Sys[] = [
       "Position and velocity estimation, adaptive covariance",
       "Simulation and real-image testing",
     ],
-    Art: Vio,
+    Art: VioLive,
   },
   {
     slug: "home-auto",
@@ -138,7 +139,7 @@ export const Systems = () => {
         <Reveal className="mb-12 md:mb-20">
           <Eyebrow index="ii" label="Selected systems" />
           <h2 className="max-w-4xl font-display text-5xl leading-[1.02] tracking-[-0.02em] md:text-7xl">
-            Things I’ve built, <em className="text-muted-foreground">start to finish.</em>
+            Things I’ve <em className="text-primary">built.</em>
           </h2>
         </Reveal>
 
