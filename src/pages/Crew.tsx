@@ -1,3 +1,5 @@
+import { Scene } from "@/components/scenes";
+import { useReducedMotion } from "motion/react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import Nav from "@/components/Nav";
@@ -5,20 +7,25 @@ import Footer from "@/components/Footer";
 import { Eyebrow, Reveal } from "@/components/Reveal";
 import { people } from "@/data/people";
 
-const Crew = () => (
+const Crew = () => {
+  const reduce = useReducedMotion();
+  return (
   <>
     <Nav />
     <main>
-      <header className="container pb-12 pt-44 md:pb-20 md:pt-56">
-        <Reveal>
+      <header className="container grid items-center gap-10 pb-12 pt-44 md:pb-20 md:pt-52 lg:grid-cols-12">
+        <Reveal className="lg:col-span-7">
           <Eyebrow index="—" label="Portfolios" />
-          <h1 className="max-w-5xl font-display text-6xl font-normal leading-[0.98] tracking-[-0.03em] md:text-9xl">
+          <h1 className="font-display text-6xl font-normal leading-[0.98] tracking-[-0.03em] md:text-9xl">
             Four people. <em className="text-primary">Four portfolios.</em>
           </h1>
           <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Each member of the crew builds their own. Open one to see the work, the stack and how they think.
+            Each member of the crew builds their own. Open one to see their work and what they build with.
           </p>
         </Reveal>
+        <div className="mx-auto aspect-[4/3] w-full max-w-lg lg:col-span-5">
+          <Scene kind="drone" still={!!reduce} />
+        </div>
       </header>
 
       <section className="container grid gap-5 pb-28 sm:grid-cols-2 lg:grid-cols-4 md:pb-44">
@@ -71,6 +78,7 @@ const Crew = () => (
     </main>
     <Footer />
   </>
-);
+  );
+};
 
 export default Crew;

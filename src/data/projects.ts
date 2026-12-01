@@ -5,6 +5,8 @@ import img11 from "@/assets/Gallery/img11.jpeg";
 import img14 from "@/assets/Gallery/img14.jpeg";
 import img22 from "@/assets/Gallery/img22.jpeg";
 
+import type { SceneKind } from "@/components/scenes";
+
 export type Project = {
   slug: string;
   title: string;
@@ -20,6 +22,8 @@ export type Project = {
   /** Software projects have no photo; the showcase draws a typographic cover instead. */
   image?: string;
   alt?: string;
+  /** Signature animation shown in place of a photo. */
+  scene?: SceneKind;
 };
 
 // Single source for the home-page index and the /work showcase.
@@ -160,6 +164,7 @@ const flight: Project[] = [
 const built: Project[] = [
   {
     slug: "agrivision",
+    scene: "drone",
     title: "AgriVision",
     category: "Precision agriculture",
     domain: "Aerospace",
@@ -183,6 +188,7 @@ const built: Project[] = [
   },
   {
     slug: "logforge",
+    scene: "code",
     title: "LogForge",
     category: "Distributed systems",
     domain: "Software",
@@ -207,6 +213,7 @@ const built: Project[] = [
   },
   {
     slug: "aerovision-dashboard",
+    scene: "code",
     title: "AeroVision Ground Dashboard",
     category: "Surveillance dashboard",
     domain: "Aerospace",
@@ -229,6 +236,7 @@ const built: Project[] = [
   },
   {
     slug: "flowlens",
+    scene: "code",
     title: "FlowLens",
     category: "Engineering analytics SaaS",
     domain: "Software",
@@ -252,6 +260,7 @@ const built: Project[] = [
   },
   {
     slug: "ecg-classifier",
+    scene: "code",
     title: "ECG Cardiac Classifier",
     category: "Applied machine learning",
     domain: "Software",
@@ -274,6 +283,7 @@ const built: Project[] = [
   },
   {
     slug: "devforge",
+    scene: "code",
     title: "DevForge",
     category: "Developer tooling",
     domain: "Software",
@@ -296,6 +306,7 @@ const built: Project[] = [
   },
   {
     slug: "control-station",
+    scene: "drone",
     title: "Ground Control Station",
     category: "Ground systems",
     domain: "Aerospace",
@@ -315,6 +326,7 @@ const built: Project[] = [
   },
   {
     slug: "smart-shopper",
+    scene: "code",
     title: "Smart Shopper",
     category: "Full-stack web app",
     domain: "Software",

@@ -16,32 +16,23 @@ import { Button } from "@/components/ui/button";
 import { projects, type Project } from "@/data/projects";
 import { achievements, type Achievement } from "@/data/achievements";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { Scene } from "@/components/scenes";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const ease = [0.23, 1, 0.32, 1] as const;
 
 /* ---------- Project showcase: pinned photo that follows the scroll ---------- */
 
-/** Photo when a project has one; otherwise a typographic cover in the house style. */
-const Visual = ({ project, className }: { project: Project; className: string }) =>
-  project.image ? (
-    <img src={project.image} alt={project.alt ?? ""} loading="lazy" className={`${className} object-cover`} />
-  ) : (
-    <div
-      role="img"
-      aria-label={`${project.title} — ${project.category}`}
-      className={`${className} relative flex flex-col justify-between overflow-hidden pb-16 bg-[#0a0e17] p-7 md:p-10`}
-    >
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-[radial-gradient(70%_60%_at_80%_10%,hsl(var(--primary)/0.2),transparent),linear-gradient(hsl(0_0%_100%/0.04)_1px,transparent_1px),linear-gradient(90deg,hsl(0_0%_100%/0.04)_1px,transparent_1px)] bg-[length:100%_100%,48px_48px,48px_48px]"
-      />
-      <p className="label relative">{project.domain} · {project.category}</p>
-      <p className="relative font-display text-[clamp(2.6rem,6vw,5rem)] leading-[0.98] tracking-[-0.02em]">
-        {project.title}
-      </p>
+/** Photo when a project has one, else its signature animation. */
+const Visual = ({ project, className }: { project: Project; className: string }) => {
+  const still = !!useReducedMotion();
+  if (project.image) return <img src={project.image} alt={project.alt ?? ""} loading="lazy" className={`${className} object-cover`} />;
+  return (
+    <div className={`${className} overflow-hidden bg-[#080b12] ${project.scene === "code" ? "p-3 md:p-6" : ""}`}>
+      {project.scene ? <Scene kind={project.scene} still={still} /> : null}
     </div>
   );
+};
 
 const ProjectBlock = ({
   project,
@@ -227,6 +218,7 @@ const Achievements = () => {
 /* ---------- Page ---------- */
 
 const Work = () => {
+  const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
 
@@ -239,17 +231,20 @@ const Work = () => {
       />
       <Nav />
       <main>
-        <header className="container pb-16 pt-44 md:pb-24 md:pt-56">
-          <Reveal>
+        <header className="container grid items-center gap-10 pb-16 pt-44 md:pb-24 md:pt-52 lg:grid-cols-12">
+          <Reveal className="lg:col-span-7">
             <Eyebrow index="i" label="Our work" />
-            <h1 className="max-w-5xl font-display text-6xl font-normal leading-[0.98] tracking-[-0.03em] md:text-9xl">
-              Work that <em className="text-primary">flies.</em>
+            <h1 className="font-display text-6xl font-normal leading-[0.98] tracking-[-0.03em] md:text-9xl">
+              Work that <em className="text-primary">ships.</em>
             </h1>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              Six builds, from GPS-denied navigation to a long-endurance VTOL — and the recognition
-              they earned along the way.
+              {projects.length} builds, from GPS-denied navigation and a long-endurance VTOL to the platforms that run behind them,
+              and the recognition they earned along the way.
             </p>
           </Reveal>
+          <div className="mx-auto aspect-[5/6] w-full max-w-sm lg:col-span-5 lg:max-w-md">
+            <Scene kind="rocket" still={!!reduce} />
+          </div>
         </header>
 
         <Showcase />
