@@ -10,7 +10,7 @@ export const Intro = () => (
         PCB design and embedded systems, <span className="text-muted-foreground">from India — for a San Francisco startup.</span>
       </p>
       <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-        {["Robotics Lead · Ryuga Aerospace", "Delga.ai · San Francisco", "Y Combinator-backed", "Based in India"].map((t) => (
+        {["Robotics Lead · Ryuga Aerospace", "Delga.ai · San Francisco", "Y Combinator-backed", "Based in India", "3D printing · Design · Soldering"].map((t) => (
           <li key={t} className="flex items-center gap-3">
             <span aria-hidden className="h-px w-5 bg-primary" />
             {t}

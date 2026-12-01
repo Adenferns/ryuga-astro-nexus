@@ -3,9 +3,13 @@ import { PortfolioNav } from "../PortfolioNav";
 import { Hero } from "./Hero";
 import { Intro } from "./Intro";
 import { Chapters } from "./Chapters";
+import { Bench } from "./Bench";
 import { Contact } from "./Closing";
 
-const links = [{ href: "#chapters", label: "Path" }];
+const links = [
+  { href: "#chapters", label: "Path" },
+  { href: "#bench", label: "Bench" },
+];
 
 const Portfolio = () => {
   useEffect(() => {
@@ -22,6 +26,7 @@ const Portfolio = () => {
         <Hero />
         <Intro />
         <Chapters />
+        <Bench />
         <Contact />
       </main>
     </>

@@ -4,6 +4,7 @@ import { ApertureScene, FieldScene, GcsScene, MeshScene, RadarScene } from "./Ma
 import { PcbScene } from "./PcbScene";
 import { RocketScene } from "./RocketScene";
 import { CodegenScene, LogStreamScene, SyncScene } from "./Terminals";
+import { CadScene, PrintScene, SolderScene } from "./Workshop";
 
 /** One signature animation per feature, each with its own pace and layout. */
 const scenes = {
@@ -11,6 +12,7 @@ const scenes = {
   logstream: LogStreamScene, sync: SyncScene, codegen: CodegenScene,
   ecg: EcgScene, price: PriceScene, link: LinkScene, bus: BusScene,
   field: FieldScene, gcs: GcsScene, mesh: MeshScene, radar: RadarScene, aperture: ApertureScene,
+  solder: SolderScene, print: PrintScene, cad: CadScene,
 };
 export type SceneKind = keyof typeof scenes;
 
