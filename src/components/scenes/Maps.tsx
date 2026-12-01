@@ -186,7 +186,7 @@ export const ApertureScene = ({ still }: P) => {
   const box = 34 - 12 * Math.min(1, lock * 2.4);
   return (
     <div ref={ref} className="h-full w-full">
-      <svg viewBox="0 0 300 300" fill="none" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full" role="img" aria-label="Animated camera aperture opening and closing with a focus lock">
+      <svg viewBox="-20 -26 340 360" fill="none" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full" role="img" aria-label="Animated camera aperture opening and closing with a focus lock">
         <defs>
           <linearGradient id="sc-cam-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.07" /><stop offset="1" stopColor="#fff" stopOpacity="0.015" /></linearGradient>
         </defs>
@@ -204,9 +204,9 @@ export const ApertureScene = ({ still }: P) => {
           <path d={`M${hex.map(([x, y]) => `${x} ${y}`).join("L")}Z`} stroke={A} strokeWidth="1.6" fill={A} fillOpacity="0.05" />
           <g transform="translate(150 150)" stroke={lock > 0.42 ? A : W(0.6)}><path d={`M${-box} ${-box + 8}v-8h8M${box - 8} ${-box}h8v8M${box} ${box - 8}v8h-8M${-box + 8} ${box}h-8v-8`} strokeWidth="1.4" /></g>
         </g>
-        <text x="32" y="64" fontSize="8.5" letterSpacing="1.8" fill={W(0.55)} style={mono}>{String(Math.floor(t * 1.6) % 30 + 1).padStart(2, "0")} / 30</text>
-        <text x="150" y="284" textAnchor="middle" fontSize="8.5" letterSpacing="1.8" fill={W(0.7)} style={mono}>f/{(1.8 + (1 - o) * 13).toFixed(1)}  ·  1/250</text>
-        <circle cx="262" cy="62" r="3" fill={A} opacity={lock > 0.42 ? 1 : 0.25} stroke="none" />
+        <text x="10" y="-6" fontSize="8.5" letterSpacing="1.8" fill={W(0.6)} style={mono}>FRAME {String(Math.floor(t * 1.6) % 30 + 1).padStart(2, "0")} / 30</text>
+        <text x="150" y="318" textAnchor="middle" fontSize="8.5" letterSpacing="1.8" fill={W(0.7)} style={mono}>f/{(1.8 + (1 - o) * 13).toFixed(1)}  ·  1/250</text>
+        <circle cx="283" cy="-9" r="3" fill={A} opacity={lock > 0.42 ? 1 : 0.25} stroke="none" /><text x="274" y="-6" textAnchor="end" fontSize="8.5" letterSpacing="1.8" fill={W(0.45)} style={mono}>AF</text>
       </svg>
     </div>
   );
