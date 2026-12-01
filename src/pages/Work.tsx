@@ -28,8 +28,8 @@ const Visual = ({ project, className }: { project: Project; className: string })
   const still = !!useReducedMotion();
   if (project.image) return <img src={project.image} alt={project.alt ?? ""} loading="lazy" className={`${className} object-cover`} />;
   return (
-    <div className={`${className} overflow-hidden bg-[#080b12] ${project.scene === "code" ? "p-3 md:p-6" : ""}`}>
-      {project.scene ? <Scene kind={project.scene} still={still} /> : null}
+    <div className={`${className} overflow-hidden bg-[#080b12] ${project.scene === "code" ? "p-3 pb-14 md:p-6 md:pb-16" : ""}`}>
+      {project.scene ? <Scene kind={project.scene} still={still} variant={project.slug} /> : null}
     </div>
   );
 };
@@ -109,7 +109,7 @@ const Showcase = () => {
                   transition={{ duration: 0.8, ease }}
                   className="absolute inset-0"
                 >
-                  <Visual project={p} className="h-full w-full" />
+                  {(p.image || Math.abs(active - i) <= 1) && <Visual project={p} className="h-full w-full" />}
                 </motion.div>
               ))}
               <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-background/80 to-transparent" />

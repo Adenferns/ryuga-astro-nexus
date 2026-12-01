@@ -29,7 +29,6 @@ export const RocketScene = ({ still }: { still: boolean }) => {
   const rocketY = 250 - 90 * (1 - Math.pow(1 - lift, 2));
   const dt = Math.max(0, t - 2.5);
   const dist = 480 * (dt - (1 - Math.exp(-dt))); // stars stream faster as the rocket accelerates
-  const shake = t > 2 && t < 3.6 ? Math.sin(t * 90) * 1.3 : 0;
   const flame = (t < 2 ? 12 : 34 + lift * 26) + Math.sin(t * 60) * 4;
   const fade = t > 11 ? 1 - (t - 11) : t < 0.5 ? t * 2 : 1;
   const alt = Math.pow(Math.max(0, t - 2), 2) * 0.38;
@@ -41,7 +40,7 @@ export const RocketScene = ({ still }: { still: boolean }) => {
         {stars.map((s, i) => <circle key={i} cx={s.x} cy={(s.y + dist * s.s * 0.5) % 420} r={s.s} fill="rgb(255 255 255 / 0.7)" stroke="none" opacity={0.35 + s.s * 0.25} />)}
         {dt > 0.4 && <path d={`M150 ${rocketY + 70}V${rocketY + 70 + flame * 3}`} stroke="url(#sc-trail)" strokeWidth="6" opacity={clamp(dt / 2) * 0.5} />}
         <defs>
-          <linearGradient id="sc-trail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={A} /><stop offset="1" stopColor={A} stopOpacity="0" /></linearGradient>
+          <linearGradient id="sc-trail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={A} /><stop offset="0.55" stopColor="rgb(120 135 160)" stopOpacity="0.5" /><stop offset="1" stopColor="rgb(120 135 160)" stopOpacity="0" /></linearGradient>
         </defs>
         {/* ground and pad drop away */}
         <g transform={`translate(0 ${ground})`}>
@@ -50,8 +49,7 @@ export const RocketScene = ({ still }: { still: boolean }) => {
           {[40, 70, 230, 262].map((x) => <path key={x} d={`M${x} 330l-12 16M${x} 330l12 16`} stroke="rgb(255 255 255 / 0.12)" />)}
         </g>
         {/* rocket */}
-        <g transform={`translate(${shake} ${rocketY - 250})`}>
-          <path d={`M150 ${296 + 0}v${flame * 0.0}`} />
+        <g transform={`translate(0 ${rocketY - 250})`}>
           <path d={`M138 252Q150 ${252 + flame} 162 252Z`} fill={A} opacity="0.85" stroke="none" />
           <path d={`M143 252Q150 ${252 + flame * 0.55} 157 252Z`} fill="#fff" opacity="0.9" stroke="none" />
           <path d="M150 150C164 170 168 200 168 252H132C132 200 136 170 150 150Z" fill="#0c111b" stroke="rgb(255 255 255 / 0.7)" strokeWidth="1.4" />
