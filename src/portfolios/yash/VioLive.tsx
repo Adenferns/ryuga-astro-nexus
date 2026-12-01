@@ -18,7 +18,7 @@ export const VioLive = ({ still }: { still: boolean }) => {
     const ctx = cv.getContext("2d")!;
     let W = 0, H = 0, raf = 0, visible = true, t = still ? 18 : 0, last = performance.now();
     const trail: { x: number; y: number; ex: number; ey: number }[] = [];
-    let bx = 0, by = 0; // accumulated drift of the estimate
+    let bx = 0, by = 0, lastPush = -1; // accumulated drift of the estimate; time of the last trail sample
 
     const size = () => {
       const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
@@ -32,7 +32,7 @@ export const VioLive = ({ still }: { still: boolean }) => {
       const p = pos(t), q = pos(t - 0.05);
       bx += (Math.sin(t * 1.7) * 0.05 + 0.04) * dt * 60; by += (Math.cos(t * 1.3) * 0.04 + 0.02) * dt * 60;
       if (t % 9 < dt) { bx *= 0.15; by *= 0.15; } // a loop closure pulls the estimate back
-      trail.push({ x: p.x, y: p.y, ex: p.x + bx, ey: p.y + by }); if (trail.length > 260) trail.shift();
+      if (t - lastPush >= 0.09) { lastPush = t; trail.push({ x: p.x, y: p.y, ex: p.x + bx, ey: p.y + by }); if (trail.length > 200) trail.shift(); } // sampled by sim time, so the trail is ~18 s long at any frame rate
 
       ctx.clearRect(0, 0, W, H);
       const cw = Math.min(W * 0.47, H * 0.9), ch = cw * 0.75, cx = W * 0.03, cy = (H - ch) / 2;

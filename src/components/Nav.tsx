@@ -5,9 +5,8 @@ import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/com
 
 // `wide` links only show from lg up so the pill never overflows on tablets.
 const links = [
-  { to: "/#about", label: "Mission", wide: true },
+  { to: "/#capabilities", label: "Capabilities", wide: true },
   { to: "/#team", label: "Crew" },
-  { to: "/#projects", label: "Projects", wide: true },
   { to: "/work", label: "Work" },
   { to: "/gallery", label: "Gallery" },
   { to: "/crew", label: "Portfolios", highlight: true },

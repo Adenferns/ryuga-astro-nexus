@@ -1,9 +1,8 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import Marquee from "@/components/Marquee";
-import About from "@/components/About";
+import Capabilities from "@/components/Capabilities";
+import Featured from "@/components/Featured";
 import Team from "@/components/Team";
-import Projects from "@/components/Projects";
 import News from "@/components/News";
 import Gallery from "@/components/Gallery";
 import Contact from "@/components/Contact";
@@ -14,10 +13,9 @@ const Index = () => (
     <Nav />
     <main>
       <Hero />
-      <Marquee />
-      <About />
+      <Capabilities />
+      <Featured />
       <Team />
-      <Projects />
       <News />
       <Gallery />
       <Contact />

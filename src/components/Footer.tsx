@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { Github, Instagram } from "lucide-react";
 
 const links = [
-  { to: "/#about", label: "Mission" },
+  { to: "/#capabilities", label: "Capabilities" },
   { to: "/#team", label: "Crew" },
   { to: "/work", label: "Work" },
   { to: "/gallery", label: "Gallery" },
