@@ -1,7 +1,7 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
-import Capabilities from "@/components/Capabilities";
-import Featured from "@/components/Featured";
+import Statement from "@/components/Statement";
+import FlightLog from "@/components/FlightLog";
 import Team from "@/components/Team";
 import News from "@/components/News";
 import Gallery from "@/components/Gallery";
@@ -13,8 +13,8 @@ const Index = () => (
     <Nav />
     <main>
       <Hero />
-      <Capabilities />
-      <Featured />
+      <Statement />
+      <FlightLog />
       <Team />
       <News />
       <Gallery />
