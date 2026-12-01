@@ -24,7 +24,7 @@ const Crew = () => {
           </p>
         </Reveal>
         <div className="mx-auto aspect-[4/3] w-full max-w-lg lg:col-span-5">
-          <Scene kind="drone" still={!!reduce} />
+          <Scene kind="mesh" still={!!reduce} />
         </div>
       </header>
 

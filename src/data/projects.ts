@@ -164,7 +164,7 @@ const flight: Project[] = [
 const built: Project[] = [
   {
     slug: "agrivision",
-    scene: "drone",
+    scene: "field",
     title: "AgriVision",
     category: "Precision agriculture",
     domain: "Aerospace",
@@ -188,7 +188,7 @@ const built: Project[] = [
   },
   {
     slug: "logforge",
-    scene: "code",
+    scene: "logstream",
     title: "LogForge",
     category: "Distributed systems",
     domain: "Software",
@@ -213,7 +213,7 @@ const built: Project[] = [
   },
   {
     slug: "aerovision-dashboard",
-    scene: "code",
+    scene: "link",
     title: "AeroVision Ground Dashboard",
     category: "Surveillance dashboard",
     domain: "Aerospace",
@@ -236,7 +236,7 @@ const built: Project[] = [
   },
   {
     slug: "flowlens",
-    scene: "code",
+    scene: "sync",
     title: "FlowLens",
     category: "Engineering analytics SaaS",
     domain: "Software",
@@ -260,7 +260,7 @@ const built: Project[] = [
   },
   {
     slug: "ecg-classifier",
-    scene: "code",
+    scene: "ecg",
     title: "ECG Cardiac Classifier",
     category: "Applied machine learning",
     domain: "Software",
@@ -283,7 +283,7 @@ const built: Project[] = [
   },
   {
     slug: "devforge",
-    scene: "code",
+    scene: "codegen",
     title: "DevForge",
     category: "Developer tooling",
     domain: "Software",
@@ -306,7 +306,7 @@ const built: Project[] = [
   },
   {
     slug: "control-station",
-    scene: "drone",
+    scene: "gcs",
     title: "Ground Control Station",
     category: "Ground systems",
     domain: "Aerospace",
@@ -326,7 +326,7 @@ const built: Project[] = [
   },
   {
     slug: "smart-shopper",
-    scene: "code",
+    scene: "price",
     title: "Smart Shopper",
     category: "Full-stack web app",
     domain: "Software",

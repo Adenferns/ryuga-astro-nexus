@@ -14,24 +14,11 @@ const fallback: Line[] = [
   ["o", "heartbeat ok   gps lost   vio ok"],
   ["w", "estimator: position held"],
 ];
-// One short script per project, taken from what its README says it does.
+// The terminal now belongs to the smart-home hub; the other projects have their own scenes.
 const scripts: Record<string, Line[]> = {
-  logforge: [
-    ["c", "docker-compose up --build"], ["o", "collector    listening :8080"], ["o", "processor    consuming stream logs"], ["w", "detector     model loaded for auth"],
-    ["c", "curl -X POST :8080/logs -d '{\"service\":\"auth\",\"level\":\"error\"}'"], ["o", "{\"queued\":true}"], ["w", "grafana      http://localhost:3001"],
-  ],
-  flowlens: [
-    ["c", "npm run worker"], ["o", "queue ready  bullmq on redis"], ["o", "sync         pull requests, deployments"], ["w", "metrics      deployment frequency, lead time"], ["o", "retro        drafted, 3 providers in fallback chain"],
-  ],
-  devforge: [
-    ["c", "docker compose up --build"], ["o", "frontend     http://localhost:3000"], ["o", "api          http://localhost:8000"],
-    ["c", "curl -X POST :8000/generate -d '{\"url\":\"https://docs.example.com\"}'"], ["o", "scraping docs, following sub-pages"], ["w", "wrapper generated  client.py"],
-  ],
-  "ecg-classifier": [
-    ["c", "python app.py"], ["o", "model        multi-input, mobilenetv2 + tabular"], ["o", "running on   http://127.0.0.1:7860"], ["w", "classes      NORM  MI  STTC  CD  HYP"],
-  ],
-  "smart-shopper": [
-    ["c", "python app.py"], ["o", "running on   http://127.0.0.1:5051"], ["o", "search       google shopping via serpapi"], ["w", "alert        price drop queued"],
+  home: [
+    ["c", "esphome run relay-hub.yaml"], ["o", "esp32-s3      connected, local wifi"], ["o", "hub           fastapi on :8000, rest + sse"],
+    ["c", "curl -N :8000/events"], ["w", "event: relay   living_room  on"], ["o", "event: relay   hallway      off"], ["w", "offline       cloud unreachable, local control ok"],
   ],
 };
 

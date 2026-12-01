@@ -6,6 +6,8 @@ import { projects } from "@/data/projects";
 import { VioLive } from "@/portfolios/yash/VioLive";
 
 const pick = (slug: string) => projects.find((p) => p.slug === slug)!;
+// Where each photo is cropped to, so the aircraft stays in frame: the VTOL shot has the team high and the aircraft low.
+const focus: Record<string, string> = { "energy-efficient-vtol": "50% 85%", "search-and-rescue-drone": "50% 45%", "gps-denied-drone": "50% 50%" };
 const photos = [pick("energy-efficient-vtol"), pick("search-and-rescue-drone"), pick("gps-denied-drone")];
 const N = photos.length + 1;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -66,7 +68,7 @@ export const FlightLog = () => {
 
           {photos.map((p, k) => (
             <Shell key={p.slug} pinned={pinned}>
-              <img src={p.image} alt={p.alt} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[50%_30%]" />
+              <img src={p.image} alt={p.alt} loading="lazy" style={{ objectPosition: focus[p.slug] }} className="absolute inset-0 h-full w-full object-cover" />
               <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-background/10" />
               <p className="relative font-mono text-[0.7rem] uppercase tracking-[0.22em] text-foreground/80">{pad(k + 2)} / {pad(N)} — {p.category}</p>
               <div className="relative">

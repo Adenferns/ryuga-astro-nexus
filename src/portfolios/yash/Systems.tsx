@@ -6,11 +6,11 @@ import { Scene } from "@/components/scenes";
 import { VioLive } from "./VioLive";
 
 const Pcb = ({ still }: { still: boolean }) => <Scene kind="pcb" still={still} />;
-const Integration = ({ still }: { still: boolean }) => <Scene kind="drone" still={still} />;
+const Integration = ({ still }: { still: boolean }) => <Scene kind="bus" still={still} />;
 const Home = ({ still }: { still: boolean }) => (
   <div className="h-full w-full p-2 md:p-4">
     <div className="h-full overflow-hidden rounded-2xl border border-white/10">
-      <Scene kind="code" still={still} />
+      <Scene kind="code" variant="home" still={still} />
     </div>
   </div>
 );

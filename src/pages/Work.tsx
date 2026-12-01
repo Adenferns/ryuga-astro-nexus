@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { projects, type Project } from "@/data/projects";
 import { achievements, type Achievement } from "@/data/achievements";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { Scene } from "@/components/scenes";
+import { Scene, isTerminal } from "@/components/scenes";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const ease = [0.23, 1, 0.32, 1] as const;
@@ -28,7 +28,7 @@ const Visual = ({ project, className }: { project: Project; className: string })
   const still = !!useReducedMotion();
   if (project.image) return <img src={project.image} alt={project.alt ?? ""} loading="lazy" className={`${className} object-cover`} />;
   return (
-    <div className={`${className} overflow-hidden bg-[#080b12] ${project.scene === "code" ? "p-3 pb-14 md:p-6 md:pb-16" : ""}`}>
+    <div className={`${className} overflow-hidden bg-[#080b12] ${isTerminal(project.scene) ? "p-3 pb-14 md:p-6 md:pb-16" : ""}`}>
       {project.scene ? <Scene kind={project.scene} still={still} variant={project.slug} /> : null}
     </div>
   );

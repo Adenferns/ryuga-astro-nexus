@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { allPhotos, photo } from "@/data/gallery";
+import { Scene } from "@/components/scenes";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -351,6 +352,7 @@ const Lightbox = ({ src, onChange }: { src: string | null; onChange: (s: string 
 /* ---------- Page ---------- */
 
 const GalleryPage = () => {
+  const reduce = useReducedMotion();
   const [open, setOpen] = useState<string | null>(null);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 });
@@ -366,17 +368,20 @@ const GalleryPage = () => {
       />
       <Nav />
       <main>
-        <header className="container pb-8 pt-44 md:pt-56">
-          <Reveal>
+        <header className="container grid items-center gap-10 pb-8 pt-44 md:pt-52 lg:grid-cols-12">
+          <Reveal className="lg:col-span-7">
             <Eyebrow index="—" label="Gallery" />
-            <h1 className="max-w-5xl font-display text-6xl font-normal leading-[0.98] tracking-[-0.03em] md:text-9xl">
+            <h1 className="font-display text-6xl font-normal leading-[0.98] tracking-[-0.03em] md:text-9xl">
               The work, <em className="text-primary">in frames.</em>
             </h1>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              {allPhotos.length} photographs from build days, workshops and exhibitions — shown five
-              different ways. Keep scrolling.
+              {allPhotos.length} photographs from build days, workshops and exhibitions, shown five different ways and then all at
+              once on the contact sheet at the end.
             </p>
           </Reveal>
+          <div className="mx-auto aspect-square w-full max-w-xs lg:col-span-5 lg:max-w-sm">
+            <Scene kind="aperture" still={!!reduce} />
+          </div>
         </header>
 
         <Chapter
@@ -453,6 +458,34 @@ const GalleryPage = () => {
           <Row items={evens} seconds={70} onOpen={setOpen} />
           <Row items={odds} reverse seconds={80} onOpen={setOpen} />
         </div>
+
+        <Chapter
+          index="vi"
+          label="Contact sheet"
+          title={
+            <>
+              All {allPhotos.length}, <em className="text-muted-foreground">at once.</em>
+            </>
+          }
+          note="Every frame in the archive, numbered. Click one to open it."
+        />
+        <section className="container">
+          <ol className="grid grid-cols-3 gap-2 sm:grid-cols-5 md:gap-3 lg:grid-cols-6">
+            {[...allPhotos].sort((a, b) => a.n - b.n).map((p) => (
+              <li key={p.n}>
+                <button
+                  type="button"
+                  onClick={() => setOpen(p.src)}
+                  aria-label={`Open photo ${p.n}`}
+                  className="group relative block aspect-[4/5] w-full overflow-hidden rounded-xl border border-white/10"
+                >
+                  <img src={p.src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
+                  <span className="absolute bottom-2 left-2.5 font-mono text-[0.65rem] tracking-[0.18em] text-foreground/80 drop-shadow">{pad(p.n)}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </section>
 
         <section className="container py-28 md:py-44">
           <Reveal>
