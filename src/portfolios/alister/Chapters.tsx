@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { Scene, type SceneKind } from "@/components/scenes";
 
-// Only what the site already states about Alister: the craft, the role and the company.
+// The words are only what the site already states about Alister: the craft, the role and the company.
+// Each chapter carries one of the site's animations as scenery; they illustrate the topic and make no claim about his work.
+const scenes: SceneKind[] = ["pcb", "bus", "mesh", "rocket"];
 const chapters = [
   { kicker: "The craft", title: "PCB design", line: "Designing the printed circuit boards that everything else sits on." },
   { kicker: "The craft", title: "Embedded systems", line: "Developing the embedded systems that run on those boards." },
@@ -27,6 +30,7 @@ const useWide = () => {
 
 const Panel = ({ i, wide }: { i: number; wide: boolean }) => {
   const c = chapters[i];
+  const still = !!useReducedMotion();
   const light = i % 2 === 1; // champagne panels alternate with midnight ones
   return (
     <article
@@ -44,8 +48,15 @@ const Panel = ({ i, wide }: { i: number; wide: boolean }) => {
         {pad(i + 1)} / {pad(N)} — {c.kicker}
       </p>
       <div className="relative">
-        <h3 className="font-display text-[clamp(3.4rem,11vw,10.5rem)] leading-[0.92] tracking-[-0.03em]">{c.title}</h3>
+        <h3 className="font-display text-[clamp(3.2rem,9vw,9rem)] leading-[0.92] tracking-[-0.03em] lg:max-w-[48vw]">{c.title}</h3>
         <p className="mt-6 max-w-md text-lg leading-relaxed opacity-75">{c.line}</p>
+      </div>
+      <div
+        className={`${wide ? "absolute right-[5vw] top-1/2 z-[1] aspect-[4/3] w-[37vw] max-w-xl -translate-y-1/2 p-3" : "relative mt-2 aspect-[4/3] w-full p-2"} rounded-[2rem] bg-[#0a0e17] shadow-2xl ring-1 ring-white/15`}
+      >
+        <div className="h-full overflow-hidden rounded-3xl">
+          <Scene kind={scenes[i]} still={still} variant={scenes[i] === "pcb" ? "MCU" : undefined} />
+        </div>
       </div>
       <div aria-hidden className="relative flex gap-2">
         {chapters.map((_, k) => (

@@ -375,8 +375,7 @@ const GalleryPage = () => {
               The work, <em className="text-primary">in frames.</em>
             </h1>
             <p className="mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              {allPhotos.length} photographs from build days, workshops and exhibitions, shown five different ways and then all at
-              once on the contact sheet at the end.
+              {allPhotos.length} photographs from build days, workshops and exhibitions, shown five different ways. Keep scrolling.
             </p>
           </Reveal>
           <div className="mx-auto aspect-square w-full max-w-xs lg:col-span-5 lg:max-w-sm">
@@ -458,34 +457,6 @@ const GalleryPage = () => {
           <Row items={evens} seconds={70} onOpen={setOpen} />
           <Row items={odds} reverse seconds={80} onOpen={setOpen} />
         </div>
-
-        <Chapter
-          index="vi"
-          label="Contact sheet"
-          title={
-            <>
-              All {allPhotos.length}, <em className="text-muted-foreground">at once.</em>
-            </>
-          }
-          note="Every frame in the archive, numbered. Click one to open it."
-        />
-        <section className="container">
-          <ol className="grid grid-cols-3 gap-2 sm:grid-cols-5 md:gap-3 lg:grid-cols-6">
-            {[...allPhotos].sort((a, b) => a.n - b.n).map((p) => (
-              <li key={p.n}>
-                <button
-                  type="button"
-                  onClick={() => setOpen(p.src)}
-                  aria-label={`Open photo ${p.n}`}
-                  className="group relative block aspect-[4/5] w-full overflow-hidden rounded-xl border border-white/10"
-                >
-                  <img src={p.src} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]" />
-                  <span className="absolute bottom-2 left-2.5 font-mono text-[0.65rem] tracking-[0.18em] text-foreground/80 drop-shadow">{pad(p.n)}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
-        </section>
 
         <section className="container py-28 md:py-44">
           <Reveal>

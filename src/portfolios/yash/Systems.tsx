@@ -62,7 +62,7 @@ const systems: Sys[] = [
   {
     slug: "surveillance",
     kicker: "Computer vision",
-    title: "ICCS System",
+    title: "Multi-camera surveillance",
     status: "Completed",
     body: "AI-based surveillance infrastructure for processing many camera streams at once, while keeping video processing and detection efficient.",
     points: [

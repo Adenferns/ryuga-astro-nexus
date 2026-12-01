@@ -20,6 +20,7 @@ export const isTerminal = (k?: SceneKind) => k === "code" || k === "logstream" |
 /** `still` renders a settled frame (reduced motion). `variant` picks a script for the terminal. */
 export const Scene = ({ kind, still, variant }: { kind: SceneKind; still: boolean; variant?: string }) => {
   if (kind === "code") return <CodeScene still={still} variant={variant} />;
+  if (kind === "pcb") return <PcbScene still={still} label={variant} />; // `variant` is the chip label here
   const S = scenes[kind] as (p: { still: boolean }) => JSX.Element;
   return <S still={still} />;
 };

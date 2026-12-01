@@ -6,8 +6,6 @@ import { projects } from "@/data/projects";
 import { VioLive } from "@/portfolios/yash/VioLive";
 
 const pick = (slug: string) => projects.find((p) => p.slug === slug)!;
-// Where each photo is cropped to, so the aircraft stays in frame: the VTOL shot has the team high and the aircraft low.
-const focus: Record<string, string> = { "energy-efficient-vtol": "50% 85%", "search-and-rescue-drone": "50% 45%", "gps-denied-drone": "50% 50%" };
 const photos = [pick("energy-efficient-vtol"), pick("search-and-rescue-drone"), pick("gps-denied-drone")];
 const N = photos.length + 1;
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -68,11 +66,13 @@ export const FlightLog = () => {
 
           {photos.map((p, k) => (
             <Shell key={p.slug} pinned={pinned}>
-              <img src={p.image} alt={p.alt} loading="lazy" style={{ objectPosition: focus[p.slug] }} className="absolute inset-0 h-full w-full object-cover" />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-background/10" />
+              {/* Zoomed out: the whole photo, centred, over a blurred copy of itself so nothing is cropped away. */}
+              <img src={p.image} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-2xl" />
+              <img src={p.image} alt={p.alt} loading="lazy" className="absolute inset-0 h-full w-full object-contain" />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-background via-background/55 to-transparent" />
               <p className="relative font-mono text-[0.7rem] uppercase tracking-[0.22em] text-foreground/80">{pad(k + 2)} / {pad(N)} — {p.category}</p>
-              <div className="relative">
-                <h3 className="font-display text-[clamp(3rem,7.4vw,7.4rem)] leading-[0.96] tracking-[-0.03em]">{p.title}</h3>
+              <div className="relative mt-auto pb-6">
+                <h3 className="font-display text-[clamp(2.8rem,6vw,6rem)] leading-[0.96] tracking-[-0.03em]">{p.title}</h3>
                 <p className="mt-5 max-w-md text-lg leading-relaxed text-foreground/75">{p.description}</p>
                 <Link to={`/work#${p.slug}`} className="group mt-6 inline-flex items-center gap-2 text-primary">
                   <span className="underline-offset-4 group-hover:underline">View project</span>

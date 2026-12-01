@@ -11,7 +11,7 @@ const ends: [number, number][] = [[44, 62], [60, 144], [44, 224], [68, 250], [35
 const vias: [number, number][] = [[92, 108], [92, 180], [308, 108], [308, 180], [230, 70], [170, 230]];
 const labels: [number, number, string][] = [[34, 52, "SDA"], [34, 134, "SCL"], [34, 214, "3V3"], [58, 270, "GND"], [346, 52, "TX"], [346, 134, "RX"], [346, 214, "IO4"], [320, 270, "EN"]];
 
-export const PcbScene = ({ still }: { still: boolean }) => {
+export const PcbScene = ({ still, label = "ESP32-S3" }: { still: boolean; label?: string }) => {
   const ref = useRef<HTMLDivElement>(null);
   const visible = useVisible(ref);
   return (
@@ -24,7 +24,7 @@ export const PcbScene = ({ still }: { still: boolean }) => {
         <circle cx="160" cy="120" r="2" fill="hsl(40 40% 74%)" stroke="none" />
         {[128, 144, 160, 176].map((y) => <path key={y} d={`M144 ${y}h6M250 ${y}h6`} stroke="rgb(255 255 255 / 0.55)" />)}
         {[0, 1].map((i) => <path key={i} d={`M${i ? 214 : 186} 104v6M${i ? 214 : 186} 190v6`} stroke="rgb(255 255 255 / 0.55)" />)}
-        <text x="200" y="154" textAnchor="middle" fontSize="9" letterSpacing="1.2" fill="rgb(255 255 255 / 0.6)" stroke="none" fontFamily="JetBrains Mono, monospace">ESP32-S3</text>
+        <text x="200" y="154" textAnchor="middle" fontSize="9" letterSpacing="1.2" fill="rgb(255 255 255 / 0.6)" stroke="none" fontFamily="JetBrains Mono, monospace">{label}</text>
         {/* traces: drawn in sequence */}
         {traces.map((d, i) => (
           <g key={d}>

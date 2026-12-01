@@ -14,7 +14,7 @@ const links = [
 
 const Nav = () => (
   <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
-    <nav aria-label="Primary" className="glass flex h-[3.25rem] items-center gap-1 rounded-full py-1.5 pl-6 pr-1.5">
+    <nav aria-label="Primary" className="glass flex h-[3.25rem] items-center gap-1 rounded-full !bg-background/75 py-1.5 pl-6 pr-1.5">
       <Link to="/#top" className="mr-4 font-display text-2xl leading-none tracking-[-0.01em]">
         Ryuga
       </Link>
