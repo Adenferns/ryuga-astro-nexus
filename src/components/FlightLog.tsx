@@ -47,21 +47,23 @@ export const FlightLog = () => {
     <section id="work" ref={ref} className="relative" style={pinned ? { height: `${N * 100}svh` } : undefined}>
       <div className={pinned ? "sticky top-0 h-[100svh] overflow-clip" : ""}>
         <motion.div style={pinned ? { x } : undefined} className={pinned ? "flex w-fit" : "flex flex-col"}>
-          {/* 01: the simulation, full width, no box around it */}
+          {/* 01: the simulation, full width, no box around it. Beside the copy from lg up, under it on phones. */}
           <Shell pinned={pinned}>
-            <div className="absolute inset-0 bg-[#080b12]">
-              <div className="absolute inset-y-0 right-0 w-full lg:w-[62%]">
-                <VioLive still={!!reduce} />
-              </div>
-            </div>
-            <p className="relative font-mono text-[0.7rem] uppercase tracking-[0.22em] text-muted-foreground">{pad(1)} / {pad(N)} — Autonomy · simulation</p>
-            <div className="relative lg:max-w-[40%]">
+            <div className="absolute inset-0 bg-[#080b12]" />
+            <p className="relative z-10 font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground">{pad(1)} / {pad(N)} — Autonomy · simulation</p>
+            <div className="relative z-10 lg:max-w-[40%]">
               <h2 className="font-display text-[clamp(3.2rem,8vw,8rem)] leading-[0.94] tracking-[-0.03em]">Flies without <em className="text-primary">GPS.</em></h2>
               <p className="mt-6 max-w-sm text-lg leading-relaxed text-muted-foreground">
                 The drone works out where it is from camera features and inertial data, and throws out the points that lie.
               </p>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                Dots are features the camera tracks, crosses are points it rejects, and the gold line is the path it estimates.
+              </p>
             </div>
-            <div className="relative"><Ticks i={0} /></div>
+            <div className="relative z-0 h-72 w-full lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[62%]">
+              <VioLive still={!!reduce} />
+            </div>
+            <div className="relative z-10"><Ticks i={0} /></div>
           </Shell>
 
           {photos.map((p, k) => (
@@ -70,7 +72,7 @@ export const FlightLog = () => {
               <img src={p.image} alt="" aria-hidden loading="lazy" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-2xl" />
               <img src={p.image} alt={p.alt} loading="lazy" className="absolute inset-0 h-full w-full object-contain" />
               <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-background via-background/55 to-transparent" />
-              <p className="relative font-mono text-[0.7rem] uppercase tracking-[0.22em] text-foreground/80">{pad(k + 2)} / {pad(N)} — {p.category}</p>
+              <p className="relative font-mono text-xs uppercase tracking-[0.22em] text-foreground/80">{pad(k + 2)} / {pad(N)} — {p.category}</p>
               <div className="relative mt-auto pb-6">
                 <h3 className="font-display text-[clamp(2.8rem,6vw,6rem)] leading-[0.96] tracking-[-0.03em]">{p.title}</h3>
                 <p className="mt-5 max-w-md text-lg leading-relaxed text-foreground/75">{p.description}</p>

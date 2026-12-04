@@ -11,6 +11,8 @@ const MAIL = "ryuga.aerospace@gmail.com";
 const TIMEOUT_MS = 20000; // the free-tier backend can be asleep; do not leave "Sending…" hanging
 const ENDPOINT = "https://ryuga-astro-nexus-1.onrender.com/api/contact";
 
+const intents = ["Build something with us", "Hire an engineer", "Sponsorship", "Just a question"];
+
 const fields = [
   { key: "name", label: "Name", type: "text", autoComplete: "name" },
   { key: "email", label: "Email", type: "email", autoComplete: "email" },
@@ -64,7 +66,7 @@ const Contact = () => {
       <div className="container">
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal>
-            <Eyebrow index="vi" label="Contact" />
+            <Eyebrow index="v" label="Contact" />
             <h2 className="font-display text-6xl font-normal leading-[1] tracking-[-0.03em] md:text-8xl">
               Let&apos;s build <em className="text-primary">something.</em>
             </h2>
@@ -76,7 +78,7 @@ const Contact = () => {
               <li>
                 <a
                   href={`mailto:${MAIL}`}
-                  className="inline-flex items-center gap-3 text-lg transition-colors duration-150 hover:text-primary"
+                  className="inline-flex min-h-11 items-center gap-3 text-lg transition-colors duration-150 hover:text-primary"
                 >
                   <Mail className="h-5 w-5 text-primary" /> {MAIL}
                 </a>
@@ -84,9 +86,9 @@ const Contact = () => {
               <li>
                 <a
                   href="tel:+919145397634"
-                  className="inline-flex items-center gap-3 text-lg transition-colors duration-150 hover:text-primary"
+                  className="inline-flex min-h-11 items-center gap-3 text-lg transition-colors duration-150 hover:text-primary"
                 >
-                  <Phone className="h-5 w-5 text-primary" /> 91453 97634
+                  <Phone className="h-5 w-5 text-primary" /> +91 91453 97634
                 </a>
               </li>
               <li>
@@ -94,7 +96,7 @@ const Contact = () => {
                   href="https://www.instagram.com/arc_pcce?igsh=czY3cHl6dHA5dnFp"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-3 text-lg transition-colors duration-150 hover:text-primary"
+                  className="inline-flex min-h-11 items-center gap-3 text-lg transition-colors duration-150 hover:text-primary"
                 >
                   <Instagram className="h-5 w-5 text-primary" /> Instagram
                 </a>
@@ -104,6 +106,24 @@ const Contact = () => {
 
           <Reveal delay={0.08}>
             <form onSubmit={handleSubmit} className="glass relative space-y-5 rounded-3xl p-7 md:p-9">
+              <fieldset className="space-y-2">
+                <legend className="label">What is it about?</legend>
+                <div className="flex flex-wrap gap-2">
+                  {intents.map((t) => (
+                    <button
+                      key={t}
+                      type="button"
+                      aria-pressed={form.subject === t}
+                      onClick={() => setForm((f) => ({ ...f, subject: t }))}
+                      className={`min-h-11 rounded-full border px-4 text-sm transition-colors duration-200 ${
+                        form.subject === t ? "border-primary bg-primary/15 text-primary" : "border-white/15 text-muted-foreground hover:bg-white/5 hover:text-foreground"
+                      }`}
+                    >
+                      {t}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
               {fields.map((f) => (
                 <div key={f.key} className="space-y-2">
                   <Label htmlFor={f.key} className="label">

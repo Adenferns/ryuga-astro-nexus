@@ -15,7 +15,7 @@ const Gallery = () => (
   <section id="gallery" className="scroll-mt-24 py-28 md:py-44">
     <div className="container">
       <SectionHead
-        index="v"
+        index="iv"
         label="Gallery"
         title={
           <>

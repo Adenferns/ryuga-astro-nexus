@@ -32,10 +32,10 @@ export const Bench = () => {
                 </div>
               </div>
               <div className={`lg:col-span-5 ${i % 2 ? "lg:order-1" : ""}`}>
-                <p className="font-mono text-[0.7rem] uppercase tracking-[0.22em] text-muted-foreground">{String(i + 1).padStart(2, "0")} / {String(rows.length).padStart(2, "0")}</p>
+                <p className="font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground">{String(i + 1).padStart(2, "0")} / {String(rows.length).padStart(2, "0")}</p>
                 <h3 className="mt-4 font-display text-5xl leading-[1] tracking-[-0.03em] md:text-7xl">{r.title}</h3>
                 <p className="mt-5 max-w-sm text-lg leading-relaxed text-muted-foreground">{r.line}</p>
-                <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-primary">
+                <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs uppercase tracking-[0.18em] text-primary">
                   {r.tags.map((t) => <li key={t}>{t}</li>)}
                 </ul>
               </div>

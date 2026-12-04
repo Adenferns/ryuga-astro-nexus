@@ -27,14 +27,14 @@ const Half = ({ light, place, note, t }: { light?: boolean; place: string; note:
       light ? "bg-primary pt-[6.5rem] text-primary-foreground md:items-end md:text-right" : "bg-background text-foreground"
     }`}
   >
-    <p className="flex items-center gap-3 font-mono text-[0.7rem] uppercase tracking-[0.22em] opacity-70">
+    <p className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.22em] opacity-70">
       <span className={`h-1.5 w-1.5 rounded-full ${light ? "bg-primary-foreground" : "bg-primary"}`} />
       {place}
     </p>
     <div className="mt-5">
       <Time t={t} />
     </div>
-    <p className="mt-4 hidden font-mono text-[0.7rem] uppercase tracking-[0.18em] opacity-75 md:block">{note}</p>
+    <p className="mt-4 hidden font-mono text-xs uppercase tracking-[0.18em] opacity-75 md:block">{note}</p>
   </div>
 );
 

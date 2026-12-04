@@ -44,7 +44,7 @@ const Panel = ({ i, wide }: { i: number; wide: boolean }) => {
       >
         {pad(i + 1)}
       </span>
-      <p className="relative font-mono text-[0.7rem] uppercase tracking-[0.22em] opacity-70">
+      <p className="relative font-mono text-xs uppercase tracking-[0.22em] opacity-70">
         {pad(i + 1)} / {pad(N)} — {c.kicker}
       </p>
       <div className="relative">

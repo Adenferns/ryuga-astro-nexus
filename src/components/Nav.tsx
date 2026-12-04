@@ -34,14 +34,14 @@ const Nav = () => {
           {l.label}
         </Link>
       ))}
-      <Button asChild size="sm" className="ml-2 h-10 px-5">
+      <Button asChild size="sm" className="ml-2 h-11 px-5">
         <Link to="/#contact">Contact</Link>
       </Button>
 
       <Sheet>
         <SheetTrigger
           aria-label="Open menu"
-          className="ml-1 inline-flex h-10 w-10 items-center justify-center rounded-full text-foreground transition-transform duration-150 active:scale-[0.95] md:hidden"
+          className="ml-1 inline-flex h-11 w-11 items-center justify-center rounded-full text-foreground transition-transform duration-150 active:scale-[0.95] md:hidden"
         >
           <Menu className="h-5 w-5" />
         </SheetTrigger>

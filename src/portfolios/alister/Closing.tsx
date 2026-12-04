@@ -12,7 +12,7 @@ const links = [
 export const Contact = () => (
   <section id="contact" className="container py-28 md:py-44">
     <Reveal>
-      <p className="font-mono text-[0.7rem] uppercase tracking-[0.22em] text-muted-foreground">Contact — write in</p>
+      <p className="font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground">Contact — write in</p>
       <ul className="mt-10 divide-y divide-white/10 border-y border-white/10">
         {links.map((l) => (
           <li key={l.href}>
@@ -28,7 +28,7 @@ export const Contact = () => (
         ))}
       </ul>
     </Reveal>
-    <footer className="mt-24 flex flex-wrap items-center justify-between gap-4 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-muted-foreground">
+    <footer className="mt-24 flex flex-wrap items-center justify-between gap-4 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
       <span>© {new Date().getFullYear()} Alister Fernandes</span>
       <span className="flex gap-6">
         <Link to="/crew" className="hover:text-foreground">Ryuga Aerospace crew</Link>

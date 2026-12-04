@@ -16,7 +16,7 @@ const companies = [
 });
 
 const iconLink =
-  "inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-muted-foreground transition-[transform,color,border-color] duration-200 hover:border-primary/50 hover:text-foreground active:scale-[0.97]";
+  "inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-muted-foreground transition-[transform,color,border-color] duration-200 hover:border-primary/50 hover:text-foreground active:scale-[0.97]";
 
 const MemberCard = ({ m }: { m: Person }) => (
   <article className="glass flex min-w-[17rem] flex-1 gap-4 rounded-3xl p-3">
@@ -46,12 +46,19 @@ const MemberCard = ({ m }: { m: Person }) => (
         {m.portfolio ? (
           <Link
             to={`/crew/${m.slug}`}
-            className="ml-auto inline-flex h-10 items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-transform duration-150 active:scale-[0.97]"
+            className="ml-auto inline-flex h-11 items-center gap-1.5 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-transform duration-150 active:scale-[0.97]"
           >
             Portfolio <ArrowUpRight className="h-4 w-4" />
           </Link>
         ) : (
-          <span className="label ml-auto">Portfolio soon</span>
+          <a
+            href={m.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-auto inline-flex h-11 items-center gap-1.5 rounded-full border border-white/20 px-4 text-sm transition-colors duration-200 hover:bg-white/5"
+          >
+            LinkedIn <ArrowUpRight className="h-4 w-4" />
+          </a>
         )}
       </div>
     </div>

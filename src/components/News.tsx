@@ -13,7 +13,7 @@ const News = () => {
     <section id="news" className="scroll-mt-24 py-28 md:py-44">
       <div className="container">
         <SectionHead
-          index="iv"
+          index="iii"
           label="Milestones"
           title={
             <>

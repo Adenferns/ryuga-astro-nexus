@@ -30,7 +30,7 @@ const useTimes = () => {
 };
 
 // The final value is in the first paint; counting up from 0 left half-rolled digits on screen.
-const Stat = ({ value, label }: { value: number; label: string }) => (
+const Stat = ({ value, label }: { value: number; label: ReactNode }) => (
   <div className="pr-3 md:pr-6">
     <NumberFlow value={value} animated={false} className="block font-display text-5xl tabular-nums leading-[0.9] tracking-[-0.03em] md:text-7xl" />
     <p className="mt-3 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">{label}</p>
@@ -99,7 +99,7 @@ const Hero = () => {
         {/* The numbers get the room they deserve; every one is counted from the project data. */}
         <div className="mt-10 grid grid-cols-3 gap-x-4 border-t border-white/15 pt-8 md:gap-x-6">
           <Stat value={projects.length} label="Projects shipped" />
-          <Stat value={4} label="Engineers in industry" />
+          <Stat value={4} label={<><span className="md:hidden">Engineers</span><span className="hidden md:inline">Engineers in industry</span></>} />
           <Stat value={3} label="Companies" />
         </div>
         <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
