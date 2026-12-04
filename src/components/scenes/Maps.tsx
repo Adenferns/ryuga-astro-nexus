@@ -141,7 +141,7 @@ export const MeshScene = ({ still }: P) => {
             <circle cx={nd.x} cy={nd.y} r="20" fill="#0a0e17" stroke={W(0.55)} />
             <text x={nd.x} y={nd.y + 6} textAnchor="middle" fontSize="17" fill={W(0.92)} style={{ fontFamily: "Instrument Serif, serif" }}>{nd.n[0]}</text>
             <text x={nd.x} y={nd.y + 36} textAnchor="middle" fontSize="9" letterSpacing="1" fill={W(0.85)} style={mono}>{nd.n.toUpperCase()}</text>
-            <text x={nd.x} y={nd.y + 47} textAnchor="middle" fontSize="6.4" letterSpacing="0.6" fill={W(0.45)} style={mono}>{nd.c}</text>
+            <text x={nd.x} y={nd.y + 49} textAnchor="middle" fontSize="8.5" letterSpacing="0.2" fill={W(0.72)} style={mono}>{nd.c}</text>
           </g>
         ))}
       </svg>

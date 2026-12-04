@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -6,15 +6,18 @@ import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/com
 // `wide` links only show from lg up so the pill never overflows on tablets.
 const links = [
   { to: "/#capabilities", label: "Capabilities", wide: true },
-  { to: "/#team", label: "Crew" },
+  { to: "/#team", label: "Team" },
   { to: "/work", label: "Work" },
   { to: "/gallery", label: "Gallery" },
   { to: "/crew", label: "Portfolios", highlight: true },
 ];
 
-const Nav = () => (
+const Nav = () => {
+  const { pathname } = useLocation();
+  const isActive = (to: string) => !to.includes("#") && pathname === to;
+  return (
   <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
-    <nav aria-label="Primary" className="glass flex h-[3.25rem] items-center gap-1 rounded-full !bg-background/75 py-1.5 pl-6 pr-1.5">
+    <nav aria-label="Primary" className="glass glass-nav flex h-[3.25rem] items-center gap-1 rounded-full !bg-background/75 py-1.5 pl-6 pr-1.5">
       <Link to="/#top" className="mr-4 font-display text-2xl leading-none tracking-[-0.01em]">
         Ryuga
       </Link>
@@ -22,8 +25,9 @@ const Nav = () => (
         <Link
           key={l.to}
           to={l.to}
+          aria-current={isActive(l.to) ? "page" : undefined}
           className={`${l.wide ? "hidden lg:flex" : "hidden md:flex"} items-center gap-2 rounded-full px-3.5 py-2 text-sm transition-colors duration-200 hover:text-foreground ${
-            l.highlight ? "text-primary" : "text-muted-foreground"
+            l.highlight ? "text-primary" : isActive(l.to) ? "text-foreground" : "text-muted-foreground"
           }`}
         >
           {l.highlight && <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-primary" />}
@@ -43,7 +47,7 @@ const Nav = () => (
         </SheetTrigger>
         <SheetContent
           aria-describedby={undefined}
-          className="glass w-[88vw] max-w-sm border-l border-white/10 bg-background/70 p-8 pt-20"
+          className="glass glass-nav w-[88vw] max-w-sm border-l border-white/10 bg-background/70 p-8 pt-20"
         >
           <SheetTitle className="sr-only">Menu</SheetTitle>
           <ul className="space-y-1">
@@ -52,12 +56,12 @@ const Nav = () => (
                 <SheetClose asChild>
                   <Link
                     to={l.to}
+                    aria-current={isActive(l.to) ? "page" : undefined}
                     className={`flex items-center gap-3 py-2 font-display text-4xl leading-tight ${
                       l.highlight ? "text-primary" : "text-foreground"
                     }`}
                   >
                     {l.label}
-                    {l.highlight && <span className="label">New</span>}
                   </Link>
                 </SheetClose>
               </li>
@@ -67,6 +71,7 @@ const Nav = () => (
       </Sheet>
     </nav>
   </header>
-);
+  );
+};
 
 export default Nav;

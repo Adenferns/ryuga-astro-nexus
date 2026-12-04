@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import NumberFlow from "@number-flow/react";
-import { motion, useInView, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform } from "motion/react";
 import { Link } from "react-router-dom";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/drone4.jpg";
-import { projects, techCount } from "@/data/projects";
+import { projects } from "@/data/projects";
 
 const lines: ReactNode[] = [
   "Drones, robotics",
@@ -29,16 +29,13 @@ const useTimes = () => {
   return t;
 };
 
-const Stat = ({ value, label }: { value: number; label: string }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true });
-  return (
-    <div ref={ref} className="pr-6">
-      <NumberFlow value={inView ? value : 0} className="block font-display text-6xl tabular-nums leading-[0.9] tracking-[-0.03em] md:text-7xl" />
-      <p className="mt-3 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground">{label}</p>
-    </div>
-  );
-};
+// The final value is in the first paint; counting up from 0 left half-rolled digits on screen.
+const Stat = ({ value, label }: { value: number; label: string }) => (
+  <div className="pr-3 md:pr-6">
+    <NumberFlow value={value} animated={false} className="block font-display text-5xl tabular-nums leading-[0.9] tracking-[-0.03em] md:text-7xl" />
+    <p className="mt-3 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">{label}</p>
+  </div>
+);
 
 const Hero = () => {
   const ref = useRef<HTMLElement>(null);
@@ -52,7 +49,7 @@ const Hero = () => {
         alt=""
         {...({ fetchpriority: "high" } as Record<string, string>)}
         style={{ scale }}
-        className="absolute inset-0 h-full w-full origin-[15%_40%] object-cover object-[50%_40%] brightness-[0.55] saturate-[0.7]"
+        className="absolute inset-0 h-full w-full origin-[15%_40%] object-cover object-[50%_40%] brightness-[0.45] saturate-[0.7]"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-background/10" />
       <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-background/70 to-transparent" />
@@ -83,7 +80,7 @@ const Hero = () => {
         </h1>
 
         <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <p className="max-w-md text-lg leading-relaxed text-muted-foreground">
+          <p className="max-w-md text-lg leading-relaxed text-foreground/85">
             A student-led team building autonomous drones, robots and the software behind them, with engineers now shipping inside industry.
           </p>
           <div className="flex flex-wrap gap-3">
@@ -92,20 +89,19 @@ const Hero = () => {
                 See what we build <ArrowDown />
               </a>
             </Button>
-            <Button asChild size="lg" variant="outline" className="glass h-12 border-white/15 bg-transparent px-7 hover:bg-white/5">
+            <Button asChild size="lg" variant="outline" className="h-12 border-white/30 bg-background/40 px-7 hover:bg-white/10">
               <a href="#contact">Work with us</a>
             </Button>
           </div>
         </div>
 
         {/* The numbers get the room they deserve; every one is counted from the project data. */}
-        <div className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-white/15 pt-8 md:grid-cols-4">
+        <div className="mt-10 grid grid-cols-3 gap-x-4 border-t border-white/15 pt-8 md:gap-x-6">
           <Stat value={projects.length} label="Projects shipped" />
-          <Stat value={techCount} label="Tools & techniques" />
           <Stat value={4} label="Engineers in industry" />
           <Stat value={3} label="Companies" />
         </div>
-        <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted-foreground">
+        <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
           <span className="flex items-center gap-2">
             <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-primary" />
             Working from

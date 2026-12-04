@@ -7,6 +7,8 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Eyebrow, Reveal } from "@/components/Reveal";
 
+const MAIL = "ryuga.aerospace@gmail.com";
+const TIMEOUT_MS = 20000; // the free-tier backend can be asleep; do not leave "Sending…" hanging
 const ENDPOINT = "https://ryuga-astro-nexus-1.onrender.com/api/contact";
 
 const fields = [
@@ -20,6 +22,8 @@ const inputClass = "rounded-xl border-white/10 bg-white/5 focus-visible:ring-off
 const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
+  const [trap, setTrap] = useState("");
 
   const set =
     (key: keyof typeof form) => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
@@ -27,24 +31,30 @@ const Contact = () => {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (trap) return; // honeypot: real visitors never see or fill this field
     setLoading(true);
+    setFailed(null);
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), TIMEOUT_MS);
     try {
       const res = await fetch(ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
+        signal: ctl.signal,
       });
       const data = await res.json();
       if (data.success) {
         toast.success("Message sent", { description: "We'll get back to you soon." });
         setForm({ name: "", email: "", subject: "", message: "" });
       } else {
-        toast.error("Couldn't send", { description: data.message || "Please try again later." });
+        setFailed(data.message || "The server rejected the message.");
       }
     } catch (error) {
       console.error("Error sending contact form:", error);
-      toast.error("Server error", { description: "Unable to send message. Try again later." });
+      setFailed(ctl.signal.aborted ? "The server took too long to answer." : "We couldn't reach the server.");
     } finally {
+      clearTimeout(timer);
       setLoading(false);
     }
   };
@@ -65,10 +75,10 @@ const Contact = () => {
             <ul className="mt-10 space-y-3">
               <li>
                 <a
-                  href="mailto:ryuga.aerospace@gmail.com"
+                  href={`mailto:${MAIL}`}
                   className="inline-flex items-center gap-3 text-lg transition-colors duration-150 hover:text-primary"
                 >
-                  <Mail className="h-5 w-5 text-primary" /> ryuga.aerospace@gmail.com
+                  <Mail className="h-5 w-5 text-primary" /> {MAIL}
                 </a>
               </li>
               <li>
@@ -93,7 +103,7 @@ const Contact = () => {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <form onSubmit={handleSubmit} className="glass space-y-5 rounded-3xl p-7 md:p-9">
+            <form onSubmit={handleSubmit} className="glass relative space-y-5 rounded-3xl p-7 md:p-9">
               {fields.map((f) => (
                 <div key={f.key} className="space-y-2">
                   <Label htmlFor={f.key} className="label">
@@ -122,6 +132,22 @@ const Contact = () => {
                   className={`min-h-36 ${inputClass}`}
                 />
               </div>
+              <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
+                <label htmlFor="company">Company</label>
+                <input id="company" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
+              </div>
+              {failed && (
+                <p role="alert" className="rounded-xl border border-destructive/40 bg-destructive/10 p-4 text-sm">
+                  {failed} Your message is still here.{" "}
+                  <a
+                    className="text-primary underline underline-offset-4"
+                    href={`mailto:${MAIL}?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(form.message)}`}
+                  >
+                    Email it to us instead
+                  </a>
+                  .
+                </p>
+              )}
               <Button
                 type="submit"
                 disabled={loading}
