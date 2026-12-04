@@ -25,7 +25,7 @@ const tools = ["ROS", "Visual-inertial odometry", "YOLO", "KiCad", "ESP32", "MAV
 
 const Ticker = () => (
   <div aria-hidden className="mt-24 overflow-hidden border-y border-white/10 py-5 md:mt-32">
-    <div className="flex w-max animate-marquee">
+    <div className="flex w-max animate-marquee motion-reduce:animate-none">
       {[0, 1].map((k) => (
         <ul key={k} className="flex shrink-0 items-center">
           {tools.map((t) => (

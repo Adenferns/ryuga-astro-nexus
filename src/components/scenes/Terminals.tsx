@@ -47,7 +47,7 @@ export const LogStreamScene = ({ still }: P) => {
       <div className="flex flex-1 flex-col justify-end overflow-hidden px-4 py-3">
         {rows.map((l) => (
           <p key={l.n} className={`flex gap-3 whitespace-nowrap ${l.anomaly ? "-mx-2 border-l-2 border-primary bg-primary/10 px-2 text-primary" : lvlColor[l.lvl]}`}>
-            <span className="text-muted-foreground/60">{l.ts}</span>
+            <span className="text-muted-foreground">{l.ts}</span>
             <span className="w-11">{l.lvl}</span>
             <span className="w-14">{l.svc}</span>
             <span className="truncate">{l.anomaly ? "anomaly flagged by isolation forest" : l.text}</span>
@@ -79,7 +79,7 @@ export const SyncScene = ({ still }: P) => {
           <li key={name} className={`flex items-center gap-3 transition-opacity duration-500 ${i > s && !done ? "opacity-30" : ""}`}>
             {i < s || done ? <span className="text-primary">✓</span> : i === s ? <span className="sc-spin inline-block h-3 w-3 rounded-full border border-primary border-t-transparent" /> : <span className="h-1 w-1 rounded-full bg-white/40" />}
             <span className={i === s && !done ? "text-foreground" : "text-muted-foreground"}>{name}</span>
-            <span className="ml-auto text-[0.62rem] uppercase tracking-[0.14em] text-muted-foreground/60">{tag}</span>
+            <span className="ml-auto text-[0.62rem] uppercase tracking-[0.14em] text-muted-foreground">{tag}</span>
           </li>
         ))}
         <li className="pt-3">
@@ -87,7 +87,7 @@ export const SyncScene = ({ still }: P) => {
             {metricNames.map((m, i) => (
               <div key={m} className="flex items-center gap-3">
                 <span className="w-36 text-muted-foreground">{m}</span>
-                <span className="h-1 flex-1 overflow-hidden rounded-full bg-white/10"><span className="block h-full rounded-full bg-primary/70 transition-[width] duration-[1400ms] ease-out" style={{ width: done ? `${[72, 48, 20, 36][i]}%` : "0%" }} /></span>
+                <span className="h-1 flex-1 overflow-hidden rounded-full bg-white/10"><span className="block h-full rounded-full bg-primary/70 transition-[width] [transition-duration:1400ms] ease-out" style={{ width: done ? `${[72, 48, 20, 36][i]}%` : "0%" }} /></span>
               </div>
             ))}
           </div>

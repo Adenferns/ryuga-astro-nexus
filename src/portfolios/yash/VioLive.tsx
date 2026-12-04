@@ -72,7 +72,7 @@ export const VioLive = ({ still }: { still: boolean }) => {
       const small = W < 420; // phones: fewer words so the two readouts never meet
       ctx.fillText(small ? `tracked ${feats} · inliers ${inl}` : `tracked ${feats}  inliers ${inl}  rejected ${feats - inl}`, cx, cy + ch + 18);
       ctx.fillText(small ? `drift ${(drift * 0.1).toFixed(2)} m` : `drift ${(drift * 0.1).toFixed(2)} m   est ${((p.x + bx - 200) * 0.1).toFixed(1)}, ${((p.y + by - 200) * 0.1).toFixed(1)} m`, mx, cy + ch + 18);
-      ctx.fillStyle = "rgb(255 255 255 / 0.35)"; ctx.fillText("SIMULATION", cx, cy - 10); ctx.fillText("ESTIMATE vs FLOWN", mx, cy - 10);
+      ctx.fillStyle = "rgb(255 255 255 / 0.6)"; ctx.fillText("SIMULATION", cx, cy - 10); ctx.fillText("ESTIMATE vs FLOWN", mx, cy - 10);
       if (!still && visible) raf = requestAnimationFrame(frame);
     };
 

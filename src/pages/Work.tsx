@@ -96,7 +96,7 @@ const ProjectBlock = ({
 const Showcase = () => {
   const [active, setActive] = useState(0);
   return (
-    <section id="projects" className="container grid gap-16 py-12 lg:grid-cols-2 lg:gap-24">
+    <section id="projects" className="container grid grid-cols-[minmax(0,1fr)] gap-16 py-12 lg:grid-cols-2 lg:gap-24">
       <div className="relative hidden lg:block">
         <div className="sticky top-28 h-[calc(100svh-9rem)]">
           <div className="glass relative h-full rounded-[2rem] p-2">

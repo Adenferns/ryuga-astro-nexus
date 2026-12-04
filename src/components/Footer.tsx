@@ -3,7 +3,7 @@ import { Github, Instagram } from "lucide-react";
 
 const links = [
   { to: "/#capabilities", label: "Capabilities" },
-  { to: "/#team", label: "Crew" },
+  { to: "/#team", label: "Team" },
   { to: "/work", label: "Work" },
   { to: "/gallery", label: "Gallery" },
   { to: "/crew", label: "Portfolios" },
@@ -11,7 +11,7 @@ const links = [
 ];
 
 const iconLink =
-  "inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/10 text-muted-foreground transition-[transform,color,border-color] duration-200 hover:border-primary/50 hover:text-foreground active:scale-[0.97]";
+  "inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 text-muted-foreground transition-[transform,color,border-color] duration-200 hover:border-primary/50 hover:text-foreground active:scale-[0.97]";
 
 const Footer = () => (
   <footer className="overflow-hidden border-t border-white/10">
@@ -21,7 +21,7 @@ const Footer = () => (
           <Link
             key={l.to}
             to={l.to}
-            className="text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground"
+            className="inline-flex min-h-11 items-center text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground"
           >
             {l.label}
           </Link>

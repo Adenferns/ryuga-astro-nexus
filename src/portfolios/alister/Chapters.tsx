@@ -48,7 +48,7 @@ const Panel = ({ i, wide }: { i: number; wide: boolean }) => {
         {pad(i + 1)} / {pad(N)} — {c.kicker}
       </p>
       <div className="relative">
-        <h3 className="font-display text-[clamp(3.2rem,9vw,9rem)] leading-[0.92] tracking-[-0.03em] lg:max-w-[48vw]">{c.title}</h3>
+        <h2 className="font-display text-[clamp(3.2rem,9vw,9rem)] leading-[0.92] tracking-[-0.03em] lg:max-w-[48vw]">{c.title}</h2>
         <p className="mt-6 max-w-md text-lg leading-relaxed opacity-75">{c.line}</p>
       </div>
       <div
@@ -77,7 +77,7 @@ export const Chapters = () => {
 
   return (
     <section id="chapters" ref={ref} className={pinned ? "relative" : ""} style={pinned ? { height: `${N * 100}svh` } : undefined}>
-      <div className={pinned ? "sticky top-0 h-[100svh] overflow-hidden" : ""}>
+      <div className={pinned ? "sticky top-0 h-[100svh] overflow-clip" : ""}>
         <motion.div style={pinned ? { x } : undefined} className={pinned ? "flex w-fit" : "flex flex-col"}>
           {chapters.map((_, i) => (
             <Panel key={i} i={i} wide={pinned} />

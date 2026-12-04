@@ -63,7 +63,7 @@ const Team = () => (
     <div className="container">
       <SectionHead
         index="ii"
-        label="Crew"
+        label="Team"
         title={
           <>
             Four engineers. Three companies. <em className="text-primary">One team.</em>

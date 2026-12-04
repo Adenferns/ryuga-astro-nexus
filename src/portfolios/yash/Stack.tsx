@@ -140,7 +140,7 @@ export const Stack = () => {
               </h2>
             </Reveal>
 
-            <div className="mt-5 min-h-[13rem] md:mt-10 md:min-h-[15rem]" aria-live="polite">
+            <div className="mt-5 min-h-[13rem] md:mt-10 md:min-h-[15rem]">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={layer.key}

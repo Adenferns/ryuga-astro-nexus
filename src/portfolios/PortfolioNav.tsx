@@ -11,10 +11,10 @@ export const PortfolioNav = ({ name, links }: { name: string; links: NavLink[] }
     <nav aria-label="Portfolio" className="glass flex h-[3.25rem] items-center gap-1 rounded-full !bg-background/80 py-1.5 pl-2 pr-1.5">
       <Link
         to="/crew"
-        aria-label="Back to the crew"
+        aria-label="Back to the team"
         className="inline-flex h-10 items-center gap-2 rounded-full px-3 text-sm text-muted-foreground transition-colors duration-200 hover:text-foreground"
       >
-        <ArrowLeft className="h-4 w-4" /> <span className="hidden sm:inline">Crew</span>
+        <ArrowLeft className="h-4 w-4" /> <span className="hidden sm:inline">Team</span>
       </Link>
       <a href="#top" className="mx-2 font-display text-xl leading-none tracking-[-0.01em]">
         {name}
@@ -34,7 +34,7 @@ export const PortfolioNav = ({ name, links }: { name: string; links: NavLink[] }
       <Sheet>
         <SheetTrigger
           aria-label="Open sections"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full transition-transform duration-150 active:scale-[0.95] md:hidden"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-transform duration-150 active:scale-[0.95] md:hidden"
         >
           <Menu className="h-5 w-5" />
         </SheetTrigger>

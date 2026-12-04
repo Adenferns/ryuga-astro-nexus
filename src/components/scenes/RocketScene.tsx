@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { useVisible } from "./useVisible";
+import { useRef } from "react";
+import { useClock } from "./useClock";
 
 const T = 12; // seconds per launch
 const stars = Array.from({ length: 34 }, (_, i) => {
@@ -12,17 +12,7 @@ const clamp = (v: number) => Math.min(1, Math.max(0, v));
 /** Launch sequence on a loop: countdown, ignition, liftoff, ascent. Every number is simulated. */
 export const RocketScene = ({ still }: { still: boolean }) => {
   const ref = useRef<HTMLDivElement>(null);
-  const visible = useVisible(ref);
-  const [t, setT] = useState(still ? 7.5 : 0);
-
-  useEffect(() => {
-    if (still || !visible) return;
-    let raf = 0;
-    const start = performance.now() - t * 1000;
-    const tick = (now: number) => { setT(((now - start) / 1000) % T); raf = requestAnimationFrame(tick); };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [still, visible]); // eslint-disable-line react-hooks/exhaustive-deps
+  const t = useClock(ref, T, still, 7.5);
 
   const lift = clamp((t - 2) / 4); // 0..1 over the liftoff
   const ground = lift * lift * 460;

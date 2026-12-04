@@ -11,7 +11,7 @@ const delay = (s: number): CSSProperties => ({ animationDelay: `${s}s` });
 const draw = (d: number): CSSProperties => ({ ["--len" as string]: 1, animationDelay: `${d}s` });
 
 const Frame = ({ children }: { children: React.ReactNode }) => (
-  <svg viewBox="0 0 400 300" className="h-full w-full" role="img" {...base}>
+  <svg viewBox="0 0 400 300" className="h-full w-full" aria-hidden {...base}>
     {children}
   </svg>
 );

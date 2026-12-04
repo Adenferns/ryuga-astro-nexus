@@ -45,7 +45,7 @@ export const FlightLog = () => {
 
   return (
     <section id="work" ref={ref} className="relative" style={pinned ? { height: `${N * 100}svh` } : undefined}>
-      <div className={pinned ? "sticky top-0 h-[100svh] overflow-hidden" : ""}>
+      <div className={pinned ? "sticky top-0 h-[100svh] overflow-clip" : ""}>
         <motion.div style={pinned ? { x } : undefined} className={pinned ? "flex w-fit" : "flex flex-col"}>
           {/* 01: the simulation, full width, no box around it */}
           <Shell pinned={pinned}>
@@ -74,7 +74,7 @@ export const FlightLog = () => {
               <div className="relative mt-auto pb-6">
                 <h3 className="font-display text-[clamp(2.8rem,6vw,6rem)] leading-[0.96] tracking-[-0.03em]">{p.title}</h3>
                 <p className="mt-5 max-w-md text-lg leading-relaxed text-foreground/75">{p.description}</p>
-                <Link to={`/work#${p.slug}`} className="group mt-6 inline-flex items-center gap-2 text-primary">
+                <Link to={`/work#${p.slug}`} className="group mt-3 inline-flex items-center gap-2 py-3 text-primary">
                   <span className="underline-offset-4 group-hover:underline">View project</span>
                   <ArrowUpRight className="h-5 w-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </Link>

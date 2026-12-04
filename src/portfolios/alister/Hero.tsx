@@ -34,7 +34,7 @@ const Half = ({ light, place, note, t }: { light?: boolean; place: string; note:
     <div className="mt-5">
       <Time t={t} />
     </div>
-    <p className="mt-4 hidden font-mono text-[0.7rem] uppercase tracking-[0.18em] opacity-60 md:block">{note}</p>
+    <p className="mt-4 hidden font-mono text-[0.7rem] uppercase tracking-[0.18em] opacity-75 md:block">{note}</p>
   </div>
 );
 

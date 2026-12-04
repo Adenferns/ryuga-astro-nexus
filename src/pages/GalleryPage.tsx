@@ -36,6 +36,8 @@ const Frame = ({ src, alt, className = "" }: { src: string; alt: string; classNa
       src={src}
       alt=""
       aria-hidden
+      loading="lazy"
+      decoding="async"
       className="absolute inset-0 h-full w-full scale-125 object-cover opacity-60 blur-2xl"
     />
     <img
@@ -203,7 +205,7 @@ const Track = ({ onOpen }: { onOpen: Open }) => {
 
   return (
     <section ref={sectionRef} style={{ height: `calc(100vh + ${shift}px)` }}>
-      <div className="sticky top-0 flex h-screen items-center overflow-hidden">
+      <div className="sticky top-0 flex h-screen items-center overflow-clip">
         <motion.div ref={trackRef} style={{ x }} className="flex w-max items-center gap-10 px-[8vw]">
           {TRACK.map((n, i) => (
             <TrackItem

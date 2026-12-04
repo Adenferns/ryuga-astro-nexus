@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import NumberFlow from "@number-flow/react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { Link } from "react-router-dom";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -40,7 +40,8 @@ const Stat = ({ value, label }: { value: number; label: string }) => (
 const Hero = () => {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const scale = useTransform(scrollYProgress, [0, 1], [1.3, 1.55]); // the photo slowly pulls toward you as you leave
+  const reduce = useReducedMotion();
+  const scale = useTransform(scrollYProgress, [0, 1], reduce ? [1.3, 1.3] : [1.3, 1.55]); // the photo slowly pulls toward you as you leave
   const times = useTimes();
   return (
     <section ref={ref} id="top" className="relative flex min-h-[100svh] flex-col justify-end overflow-hidden">
